@@ -2,35 +2,6 @@ import { useEffect, useState } from "react";
 import StudientVerification from "./StudientVerification";
 
 
-// StudientCard.jsx:61 
-// {fullName: 'THIERNO ALHASSANE DIALLO', identifiantNationalEleve: 'DITA2503682694', programme: 'MIAGE', institution: 'UNIVERSITE DE LABE', niveau: 'L2', …}
-// anneeUniversitaire
-// : 
-// "2024-2025"
-// endYear
-// : 
-// 2026
-// fullName
-// : 
-// "THIERNO ALHASSANE DIALLO"
-// identifiantNationalEleve
-// : 
-// "DITA2503682694"
-// institution
-// : 
-// "UNIVERSITE DE LABE"
-// isValid
-// : 
-// true
-// niveau
-// : 
-// "L2"
-// programme
-// : 
-// "MIAGE"
-// startYear
-// : 
-// 2023
 
 function StudientCard() {
   const [rechecheIne, setRechercheIne] = useState("");
@@ -43,14 +14,6 @@ function StudientCard() {
     setRechercheIne(e.target.value);
   }
 
-  // function HandleRecherche() {
-  //   const result = find((etudiant) => etudiant.iNE === rechecheIne);
-  //   if (result === undefined) {
-  //     setEtudiant(null);
-  //   } else {
-  //     setEtudiant(result);
-  //   }
-  // }
 
   async function HandleApi() {
     const api = "https://api.parcoursupguinee.org/api/Student/GetStudentCardInfo/"+rechecheIne
@@ -60,8 +23,7 @@ function StudientCard() {
       const data = await response.json()
       console.log("voici les donnne rechercher ",data)
       console.log(typeof data)
-      // const result = await data.find(rechecheIne);
-      // console.log("le resultat : ",result)
+      
       setEtudiant(data)
       setIsLoading(false)
 
@@ -98,7 +60,7 @@ function StudientCard() {
       <div className="flex flex-col items-center justify-center space-y-2">
         <h1 className="text-3xl font-bold text-blue-400">ParcourSup</h1>
         <p className="text-2xl text-blue-400">
-          Verifiacation des Carte Etudiant
+          Verifiacation des Cartes Etudiants
         </p>
       </div> 
       {isLoading === true?(
